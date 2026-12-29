@@ -1,17 +1,17 @@
 spring:
   application:
     name: tft-info
-  jpa:
-    hibernate:
-      ddl-auto: create
-    properties:
-      hibernate:
-        dialect: org.hibernate.dialect.MySQLDialect
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/jpa
-    username: ${DB_USERNAME}
-    password: ${DB_PASSWORD}
+    url: jdbc:mysql://${DB.HOST:localhost}:3306/tft
+    username: ${DB.USERNAME}
+    password: ${DB.PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:create}
+  config:
+    import:
+      - optional:file:./application-secret.yaml
 server:
   port: 8787
 riot:
